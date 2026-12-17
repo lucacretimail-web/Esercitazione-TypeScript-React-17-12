@@ -1,0 +1,43 @@
+/* Favourites: una lastra sola con le righe divise da un filo */
+.favourites {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-4);
+      padding-block: var(--space-3);
+
+      & + li {
+        border-top: 1px solid var(--glass-line);
+      }
+
+      div {
+        flex: 1 1 18rem;
+
+        a {
+          color: var(--ink);
+          font-weight: 700;
+        }
+
+        p {
+          margin: 0;
+          color: var(--ink-muted);
+          font-size: 0.875rem;
+        }
+      }
+    }
+  }
+}

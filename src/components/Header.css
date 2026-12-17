@@ -1,0 +1,40 @@
+/* Header: lastra che resta in alto mentre le notizie le scorrono dietro; il vetro è più denso, perché sopra una foto bianca quello normale darebbe al testo un contrasto di 4,1 */
+.site-header.glass {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--glass-fill-dense);
+
+  .site-header__brand {
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .site-header__nav {
+    display: flex;
+    gap: var(--space-1);
+
+    .nav-link {
+      padding: 0.625rem var(--space-3);
+      border-radius: var(--radius-control);
+      color: var(--ink-muted);
+
+      &:hover {
+        color: var(--ink);
+      }
+
+      &.active {
+        background: var(--glass-raised);
+        color: var(--ink);
+      }
+    }
+  }
+}

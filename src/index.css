@@ -1,0 +1,158 @@
+/* Indice: token, fondo (orizzonte), basi, vetro, pulsanti, accessibilità. I componenti hanno il CSS accanto. Le scelte sono in docs/Design system.md */
+
+/* Token */
+:root {
+  /* Colori: dallo spazio all'alba vista dall'orbita */
+  --space: #0a1c40;
+  --ocean: #0b2a4f;
+  --air: #4fa3dc;
+  --dawn: #ffc08a;
+  --dawn-ink: #2a1608;
+  --ink: #f4f8ff;
+  --ink-muted: #cddbef;
+
+  /* Vetro: il riempimento scuro tiene il contrasto del testo anche quando dietro passa l'atmosfera */
+  --glass-fill: rgb(13 33 72 / 0.6);
+  --glass-fill-dense: rgb(13 33 72 / 0.8);
+  --glass-raised: rgb(255 255 255 / 0.12);
+  --glass-line: rgb(255 255 255 / 0.18);
+  --glass-line-strong: rgb(255 255 255 / 0.42);
+  --glass-blur: blur(20px) saturate(150%);
+  --glass-shadow: 0 16px 36px rgb(3 10 28 / 0.32), inset 0 1px 0 rgb(255 255 255 / 0.2);
+
+  /* Controlli: il bordo del campo supera 3:1 sul fondo */
+  --field-fill: rgb(6 18 44 / 0.55);
+  --control-line: rgb(205 219 239 / 0.6);
+
+  /* Spazi */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+
+  /* Raggi: quello interno è l'esterno meno il margine della foto (--space-2), così gli angoli sono concentrici */
+  --radius-glass: 1.25rem;
+  --radius-inner: calc(var(--radius-glass) - var(--space-2));
+  --radius-control: 0.75rem;
+}
+
+/* Fondo: l'orizzonte della Terra visto dall'orbita all'alba, fermo mentre il vetro gli scorre davanti */
+body {
+  --bs-body-font-family: 'B612', system-ui, sans-serif;
+  --bs-body-line-height: 1.6;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--space);
+
+  &::before {
+    /* Il cerchio della Terra: raggio molto più grande dello schermo, bordo al 64% dell'altezza */
+    --earth-radius: 170vmax;
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60vmax 22vmax at 72% 64%, rgb(255 192 138 / 0.4), transparent),
+      radial-gradient(
+        circle at 50% calc(64% + var(--earth-radius)),
+        var(--ocean) calc(var(--earth-radius) - 1.2vmax),
+        var(--dawn) var(--earth-radius),
+        var(--air) calc(var(--earth-radius) + 1.6vmax),
+        #1c5590 calc(var(--earth-radius) + 8vmax),
+        var(--space) calc(var(--earth-radius) + 34vmax)
+      );
+  }
+}
+
+/* Basi */
+html {
+  /* La testata resta in alto: senza questo margine coprirebbe l'elemento raggiunto col tasto Tab */
+  scroll-padding-top: 6rem;
+}
+
+.app {
+  padding-block: var(--space-2) var(--space-5);
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Vetro: la superficie di ogni lastra. Non si annida: dentro una lastra si usa --glass-raised */
+.glass {
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-glass);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Pulsanti: pieno color alba per l'azione principale, vetro chiaro per le altre */
+.btn {
+  --bs-btn-padding-y: 0.5rem;
+  --bs-btn-padding-x: 1rem;
+  --bs-btn-border-radius: var(--radius-control);
+  min-height: 44px;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--dawn-ink);
+  --bs-btn-bg: var(--dawn);
+  --bs-btn-border-color: var(--dawn);
+  --bs-btn-hover-color: var(--dawn-ink);
+  --bs-btn-hover-bg: #ffd2ab;
+  --bs-btn-hover-border-color: #ffd2ab;
+  --bs-btn-active-color: var(--dawn-ink);
+  --bs-btn-active-bg: #f0ad74;
+  --bs-btn-active-border-color: #f0ad74;
+  --bs-btn-font-weight: 700;
+}
+
+.btn-glass {
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: var(--glass-raised);
+  --bs-btn-border-color: var(--glass-line);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: rgb(255 255 255 / 0.2);
+  --bs-btn-hover-border-color: var(--glass-line-strong);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: rgb(255 255 255 / 0.08);
+  --bs-btn-active-border-color: var(--glass-line-strong);
+  --bs-btn-disabled-color: var(--ink-muted);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: transparent;
+}
+
+/* Accessibilità: focus sempre visibile, anche sui controlli a cui Bootstrap lo cambia */
+:is(a, .btn, .form-control):focus-visible {
+  outline: 3px solid var(--dawn);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Vetro pieno dove la sfocatura non c'è, o dove il sistema chiede meno trasparenza */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-fill: #10284f;
+    --glass-fill-dense: #10284f;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-fill: #10284f;
+    --glass-fill-dense: #10284f;
+    --glass-blur: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

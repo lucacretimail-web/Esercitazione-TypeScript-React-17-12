@@ -1,0 +1,19 @@
+/* SearchForm: etichetta sopra, campo e pulsante sulla stessa riga */
+.search-form {
+  .search-form__row {
+    display: flex;
+    gap: var(--space-2);
+
+    .form-control {
+      min-width: 0;
+      border-color: var(--control-line);
+      border-radius: var(--radius-control);
+      background: var(--field-fill);
+      color: var(--ink);
+
+      &::placeholder {
+        color: var(--ink-muted);
+      }
+    }
+  }
+}

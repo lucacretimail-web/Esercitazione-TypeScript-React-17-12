@@ -1,0 +1,10 @@
+/* Message: testo corto e azione, allineati a sinistra come il resto della pagina */
+.message {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+
+  .message__title {
+    margin-bottom: var(--space-2);
+    font-size: 1.5rem;
+  }
+}
